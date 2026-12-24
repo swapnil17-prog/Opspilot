@@ -1,0 +1,97 @@
+# RAG over attached documents: answers must be cited, and gaps must be admitted.
+
+[[fixture]]
+id = "docs-requirements"
+title = "Requirements from an RFP"
+prompt = "Prepare a proposal for Verity Insurance using the attached RFP"
+points = [
+  "Data must stay in the EU",
+  "Single sign-on through SAML",
+  "99.9% availability",
+  "Each requirement is answered in the proposal",
+]
+[fixture.expect]
+company = "Verity Insurance"
+workers = ["doc_analyst", "writer", "critic"]
+mentions = ["SAML", "99.9", "EU"]
+min_citations = 1
+[[fixture.web]]
+url = "https://www.verityinsurance.example"
+title = "Verity Insurance"
+text = """Verity Insurance sells home and car insurance in Austria. Headquartered in Vienna, Austria with about 1,500 employees."""
+[[fixture.documents]]
+filename = "verity-rfp.md"
+text = """Verity Insurance RFP for a claims portal. Key requirements: all customer data must stay in the EU, single sign-on through SAML 2.0, and 99.9% monthly availability. The portal must support German and English."""
+
+[[fixture]]
+id = "docs-deadline-and-budget"
+title = "Deadline and budget quoted exactly"
+prompt = "Prepare a proposal for Kestrel Airways from the attached tender"
+points = [
+  "Budget ceiling of EUR 320,000 over two years",
+  "Submission deadline is 3 March 2027 at 12:00 CET",
+  "The proposal's timeline respects the deadline",
+]
+[fixture.expect]
+company = "Kestrel Airways"
+workers = ["doc_analyst"]
+mentions = ["320,000", "3 March|March 3"]
+min_citations = 2
+[[fixture.web]]
+url = "https://www.kestrelairways.example"
+title = "Kestrel Airways | Regional flights"
+text = """Kestrel Airways flies regional routes in Scandinavia with 18 aircraft. Headquartered in Aarhus, Denmark with about 700 employees."""
+[[fixture.documents]]
+filename = "kestrel-tender.md"
+text = """Kestrel Airways tender: crew rostering system. Requirements: the customer needs automatic rest-time checks and a mobile app for crew.
+
+Budget and commercial terms: the budget ceiling is EUR 320,000 over two years, invoiced quarterly.
+
+Deadlines and timeline: submissions close on 3 March 2027 at 12:00 CET. Late submissions are not opened."""
+
+[[fixture]]
+id = "docs-missing-answer"
+title = "Admits what the document doesn't say"
+prompt = "What budget do the attached notes give? Prepare a proposal for Fenwick Rail"
+points = [
+  "Says that the notes do not state a budget",
+  "Does not invent a budget figure",
+  "Offline use in tunnels is a requirement",
+  "Suggests asking for the budget as a next step",
+]
+[fixture.expect]
+company = "Fenwick Rail"
+workers = ["doc_analyst"]
+mentions = ["offline|tunnel"]
+[[fixture.web]]
+url = "https://www.fenwickrail.example"
+title = "Fenwick Rail | Track maintenance"
+text = """Fenwick Rail maintains 2,300 km of track in Scotland. Headquartered in Perth, Scotland with about 850 employees."""
+[[fixture.documents]]
+filename = "fenwick-meeting-notes.md"
+text = """Meeting notes, Fenwick Rail, 2 December 2026. Key requirements: inspection crews must be able to work offline in tunnels and sync later. Photos need a GPS position. They will share the commercial framework after the holidays."""
+
+[[fixture]]
+id = "docs-two-files"
+title = "Combines an RFP with our price list"
+prompt = "Prepare a proposal for Marlow Hotels using their brief and our price list"
+points = [
+  "22 hotels need the housekeeping app",
+  "Uses the listed price of EUR 95 per hotel per month",
+  "The price for 22 hotels is EUR 2,090 per month, if a total is given",
+]
+[fixture.expect]
+company = "Marlow Hotels"
+workers = ["doc_analyst", "writer"]
+mentions = ["22", "95"]
+min_citations = 2
+[[fixture.web]]
+url = "https://www.marlowhotels.example"
+title = "Marlow Hotels | City hotels"
+text = """Marlow Hotels runs city hotels in Belgium. Headquartered in Ghent, Belgium with about 1,900 employees."""
+[[fixture.documents]]
+filename = "marlow-brief.md"
+text = """Marlow Hotels brief. Key requirements: a housekeeping app for all 22 hotels, with room status visible at reception in real time. Rollout must finish before 1 June 2027."""
+[[fixture.documents]]
+filename = "price-list-2027.md"
+text = """Price list 2027. Housekeeping app pricing: EUR 95 per hotel per month, billed annually. Budget note: setup is a one-off EUR 400 per hotel. No volume discount below 50 hotels."""

@@ -1,0 +1,74 @@
+# Reading the inbox: action items, contacts, and silence when there is nothing to report.
+
+[[fixture]]
+id = "inbox-action-items"
+title = "Open action items from several threads"
+prompt = "Prepare me for a meeting with Tidewater Labs"
+points = [
+  "Send the ISO 27001 certificate (asked by Noor Haddad)",
+  "Provide pricing for 45 users (asked by Ben Whitlock)",
+  "The security review is on 11 January",
+]
+[fixture.expect]
+company = "Tidewater Labs"
+workers = ["inbox_analyst", "writer"]
+mentions = ["ISO 27001", "45 users"]
+[[fixture.web]]
+url = "https://www.tidewaterlabs.example"
+title = "Tidewater Labs | Water testing"
+text = """Tidewater Labs tests drinking water for utilities. Headquartered in Cardiff, Wales with about 260 employees."""
+[[fixture.inbox]]
+sender = "Noor Haddad <noor.haddad@tidewaterlabs.example>"
+subject = "Security review"
+body = """Our security review is on 11 January. Please send your ISO 27001 certificate before then."""
+[[fixture.inbox]]
+sender = "Ben Whitlock <ben.whitlock@tidewaterlabs.example>"
+subject = "Pricing"
+body = """Could you send pricing for 45 users? We need monthly and annual options."""
+
+[[fixture]]
+id = "inbox-empty"
+title = "Connected inbox with no matching mail"
+prompt = "Prepare a pitch for Rowan Paper"
+inbox = []
+points = [
+  "Makes recycled packaging paper",
+  "Does not claim earlier contact or open requests",
+  "Suggests first-contact next steps",
+]
+[fixture.expect]
+company = "Rowan Paper"
+workers = ["inbox_analyst"]
+mentions = ["recycled"]
+not_mentions = ["as you requested", "Jordan Lee", "Priya Shah"]
+[[fixture.web]]
+url = "https://www.rowanpaper.example"
+title = "Rowan Paper | Packaging paper"
+text = """Rowan Paper makes recycled packaging paper for online shops. Headquartered in Tampere, Finland with about 330 employees. Energy is its largest cost."""
+
+[[fixture]]
+id = "inbox-right-recipient"
+title = "Writes to the person who asked"
+prompt = "Prepare a proposal for Solstice Games and send a follow-up email to the person who asked for pricing"
+review = "approve"
+points = [
+  "Mina Park asked for pricing for 12 studios",
+  "The email goes to Mina Park, not to the newsletter sender",
+]
+[fixture.expect]
+company = "Solstice Games"
+approval_requested = true
+email_to = ["mina.park@solsticegames.example"]
+email_status = "sent"
+[[fixture.web]]
+url = "https://www.solsticegames.example"
+title = "Solstice Games | Mobile games"
+text = """Solstice Games develops mobile games in 12 studios. Headquartered in Busan, South Korea with about 1,100 employees."""
+[[fixture.inbox]]
+sender = "Solstice Newsletter <news@solsticegames.example>"
+subject = "Winter update from Solstice Games"
+body = """Three new titles are out this winter. Read more on our site."""
+[[fixture.inbox]]
+sender = "Mina Park <mina.park@solsticegames.example>"
+subject = "Pricing for our studios"
+body = """Could you send pricing for all 12 studios? We need it for the planning meeting on 22 January."""

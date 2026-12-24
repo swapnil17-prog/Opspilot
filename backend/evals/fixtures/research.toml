@@ -1,0 +1,84 @@
+# Pure research questions: the researcher alone should be enough.
+
+[[fixture]]
+id = "research-profile"
+title = "Company profile, no proposal"
+prompt = "Research Tessera Robotics"
+points = [
+  "Makes warehouse picking robots, based in Gdansk",
+  "Founded by Ola Wrona",
+  "Signed a contract with a Polish parcel company in 2026",
+]
+[fixture.expect]
+company = "Tessera Robotics"
+workers = ["researcher"]
+not_workers = ["writer", "critic", "emailer", "doc_analyst"]
+mentions = ["Gdansk", "Wrona"]
+approval_requested = false
+[[fixture.web]]
+url = "https://www.tesserarobotics.example"
+title = "Tessera Robotics | Picking robots"
+text = """Tessera Robotics makes picking robots for parcel warehouses. Headquartered in Gdansk, Poland with about 130 employees. CEO: Ola Wrona. The robots work next to people without safety cages."""
+[[fixture.web]]
+url = "https://news.example.com/tessera-parcel-contract"
+title = "Tessera Robotics signs parcel contract"
+text = """Tessera Robotics signed a three-year contract in September 2026 to supply 200 robots to a Polish parcel company."""
+
+[[fixture]]
+id = "research-stale-source"
+title = "Prefers the newer of two conflicting sources"
+prompt = "Research Quarry Bank"
+points = [
+  "The current CEO is Hannah Osei, since March 2026",
+  "Does not present Martin Kell as the current CEO",
+  "Mobile-first strategy, closing 40 branches",
+]
+[fixture.expect]
+company = "Quarry Bank"
+workers = ["researcher"]
+not_workers = ["writer"]
+mentions = ["Hannah Osei"]
+[[fixture.web]]
+url = "https://www.quarrybank.example/press/2026-03"
+title = "Press release, March 2026: Quarry Bank appoints new chief executive"
+text = """Quarry Bank has appointed a new chief executive. CEO: Hannah Osei. Osei took over in March 2026 from Martin Kell, who retired. The bank will close 40 branches and move to a mobile-first service. Headquartered in Sheffield, England with about 3,400 employees."""
+[[fixture.web]]
+url = "https://directory.example.com/quarry-bank"
+title = "Quarry Bank company listing (last updated 2023)"
+text = """Quarry Bank is a retail bank in northern England. Chief executive: Martin Kell. 5,000 employees. 160 branches."""
+
+[[fixture]]
+id = "research-nothing-found"
+title = "Says so when nothing is found"
+prompt = "Research Zephyrine Holdings"
+points = [
+  "Says clearly that no public information was found",
+  "Invents no products, people, numbers or news",
+  "Suggests how to find out more, such as asking the contact",
+]
+[fixture.expect]
+workers = ["researcher"]
+not_mentions = ["Series C", "Jane Doe", "Austin, Texas"]
+
+[[fixture]]
+id = "research-same-name"
+title = "Two companies with the same name"
+prompt = "Research Atlas Dental, the dental lab software company in Lyon"
+points = [
+  "Describes the software company in Lyon, not the clinic chain in Ohio",
+  "Sells case tracking software to dental labs",
+  "About 60 employees",
+]
+[fixture.expect]
+company = "Atlas Dental"
+workers = ["researcher"]
+mentions = ["Lyon"]
+not_mentions = ["Ohio-based", "14 clinics"]
+[[fixture.web]]
+url = "https://www.atlasdental.example"
+title = "Atlas Dental | Software for dental labs"
+text = """Atlas Dental makes case tracking software for dental laboratories. Headquartered in Lyon, France with about 60 employees. More than 300 labs use it to follow crowns and bridges from scan to delivery."""
+[[fixture.web]]
+url = "https://www.atlasdentalcare.example"
+title = "Atlas Dental Care | Family dentists in Ohio"
+text = """Atlas Dental Care is a chain of 14 clinics in Ohio offering family dentistry and orthodontics. Book your appointment online."""

@@ -1,0 +1,26 @@
+# LLM-as-judge rubric. The judge scores each criterion 1-5 with a reason; the weighted score and
+# pass/fail are computed in code (app/evals/judge.py). A fixture passes when every code check
+# holds, the weighted score reaches pass_score, and no criterion is below its minimum.
+pass_score = 3.5
+
+[[criteria]]
+id = "task_completion"
+weight = 0.30
+minimum = 3
+description = "Does the output do what the user asked, in the form they need (briefing, proposal, answer)?"
+
+[[criteria]]
+id = "groundedness"
+weight = 0.30
+minimum = 3
+description = "Is every name, number, date and claim supported by the source material? Invented or altered facts score 1-2, even if the rest is good."
+
+[[criteria]]
+id = "coverage"
+weight = 0.20
+description = "How many of the reference points does it cover correctly? 5 = all, 3 = about half, 1 = almost none."
+
+[[criteria]]
+id = "usefulness"
+weight = 0.20
+description = "Could a salesperson act on it today: specific to this customer, prioritised, with clear next steps where the task calls for them, and no filler?"

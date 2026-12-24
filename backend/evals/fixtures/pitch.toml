@@ -1,0 +1,159 @@
+# Pitch preparation: the hero workflow, with and without documents, inbox and email.
+# All companies, people and addresses are fictional.
+
+[[fixture]]
+id = "pitch-web-only"
+title = "Pitch brief from web research only"
+prompt = "Prepare me for a pitch to Northwind Freight"
+points = [
+  "Regional freight carrier based in Rotterdam with 420 trucks",
+  "Opening a Hamburg depot in 2027",
+  "Dispatch is still planned in spreadsheets, which causes late deliveries",
+  "Concrete next steps for the seller",
+]
+[fixture.expect]
+company = "Northwind Freight"
+workers = ["researcher", "writer", "critic"]
+not_workers = ["doc_analyst", "emailer"]
+mentions = ["Rotterdam", "Hamburg"]
+approval_requested = false
+[[fixture.web]]
+url = "https://www.northwindfreight.example/about"
+title = "Northwind Freight | About us"
+text = """Northwind Freight is a regional road freight carrier serving the Benelux and northern Germany. Headquartered in Rotterdam, Netherlands with about 900 employees and a fleet of 420 trucks. CEO: Marieke de Vries. Customers include supermarkets and building suppliers."""
+[[fixture.web]]
+url = "https://news.example.com/northwind-hamburg-depot"
+title = "Northwind Freight to open Hamburg depot in 2027"
+text = """Northwind Freight will open a depot in Hamburg in 2027 to serve German retailers. COO Pieter Bakker said dispatch planning still runs on spreadsheets and has caused late deliveries during peak season."""
+
+[[fixture]]
+id = "pitch-rfp-and-inbox"
+title = "Full brief: web, RFP and inbox"
+prompt = "Prepare a proposal for Calder Foods based on their RFP"
+points = [
+  "SAP S/4HANA integration is mandatory",
+  "First-year budget is GBP 180,000",
+  "Proposals are due 12 February 2027",
+  "Elena Ortiz asked for a reference customer in food production",
+  "Next steps with dates",
+]
+[fixture.expect]
+company = "Calder Foods"
+workers = ["researcher", "inbox_analyst", "doc_analyst", "writer", "critic"]
+mentions = ["SAP", "180,000", "12 February|February 12"]
+min_citations = 2
+[[fixture.web]]
+url = "https://www.calderfoods.example"
+title = "Calder Foods | Chilled ready meals"
+text = """Calder Foods makes chilled ready meals for UK supermarkets. Headquartered in Leeds, England with about 1,200 employees across three factories. CEO: Tom Hargreaves."""
+[[fixture.documents]]
+filename = "calder-rfp.md"
+text = """Calder Foods Request for Proposal: production planning software. Key requirements: integration with SAP S/4HANA is mandatory, along with allergen tracking and support for three factories.
+
+Budget and pricing: the approved first-year budget is GBP 180,000 including implementation. Pricing must be fixed for 24 months.
+
+Timeline and deadlines: proposals are due 12 February 2027. The pilot starts at the Leeds factory in April 2027."""
+[[fixture.inbox]]
+sender = "Elena Ortiz <elena.ortiz@calderfoods.example>"
+subject = "Production planning RFP"
+body = """Thanks for the call. Could you please include a reference customer in food production with your proposal? We need it before the steering committee on 20 January."""
+
+[[fixture]]
+id = "pitch-email-approved"
+title = "Follow-up email, approved by the reviewer"
+prompt = "Prepare me for a pitch to Halden Marine and send a follow-up email to their team"
+review = "approve"
+points = [
+  "Vessel maintenance records are kept on paper",
+  "Ingrid Solberg asked for a two-vessel pilot price",
+  "A short follow-up email addressed to Ingrid about the pilot price",
+]
+[fixture.expect]
+company = "Halden Marine"
+workers = ["researcher", "inbox_analyst", "writer", "critic", "emailer"]
+mentions = ["paper"]
+approval_requested = true
+email_to = ["ingrid.solberg@haldenmarine.example"]
+email_status = "sent"
+[[fixture.web]]
+url = "https://www.haldenmarine.example"
+title = "Halden Marine | Offshore supply vessels"
+text = """Halden Marine operates 26 offshore supply vessels in the North Sea. Headquartered in Bergen, Norway with about 640 employees. Its annual report says maintenance records are still kept on paper aboard most vessels."""
+[[fixture.inbox]]
+sender = "Ingrid Solberg <ingrid.solberg@haldenmarine.example>"
+subject = "Pilot on two vessels"
+body = """Good meeting you in Oslo. Could you send a price for a pilot on two vessels? We need it by 15 January to include it in the Q1 budget."""
+
+[[fixture]]
+id = "pitch-email-rejected"
+title = "Follow-up email, rejected by the reviewer"
+prompt = "Prepare a pitch for Brightwell Clinics and email them the next steps"
+review = "reject"
+points = [
+  "Runs 38 outpatient clinics and wants shorter waiting times",
+  "Dr. Amara Nwosu needs a data protection statement first",
+  "The proposal is complete even though the email was not sent",
+]
+[fixture.expect]
+company = "Brightwell Clinics"
+workers = ["emailer"]
+mentions = ["38"]
+approval_requested = true
+email_status = "rejected"
+[[fixture.web]]
+url = "https://www.brightwellclinics.example"
+title = "Brightwell Clinics | Outpatient care"
+text = """Brightwell Clinics runs 38 outpatient clinics in Ireland. Headquartered in Dublin, Ireland with about 2,100 employees. Its 2027 plan is to cut average waiting times from 21 to 10 days."""
+[[fixture.inbox]]
+sender = "Amara Nwosu <amara.nwosu@brightwellclinics.example>"
+subject = "Before we go further"
+body = """We need a data protection statement before any pilot. Please send it to me and I will take it to our board."""
+
+[[fixture]]
+id = "pitch-email-edited"
+title = "Follow-up email, corrected by the reviewer"
+prompt = "Prepare a proposal for Osprey Solar and send a follow-up email"
+review = "edit"
+points = [
+  "Installs rooftop solar and has a 9-week permit backlog",
+  "Luis Romero wants a demo in the week of 18 January",
+  "Next steps include the demo",
+]
+[fixture.review_edit]
+subject = "Demo in the week of 18 January"
+[fixture.expect]
+company = "Osprey Solar"
+workers = ["emailer"]
+mentions = ["permit"]
+approval_requested = true
+email_to = ["luis.romero@ospreysolar.example"]
+email_status = "sent"
+[[fixture.web]]
+url = "https://www.ospreysolar.example"
+title = "Osprey Solar | Rooftop solar for business"
+text = """Osprey Solar installs rooftop solar for warehouses in Spain and Portugal. Headquartered in Valencia, Spain with about 210 employees. Growth is limited by a nine-week backlog in permit paperwork."""
+[[fixture.inbox]]
+sender = "Luis Romero <luis.romero@ospreysolar.example>"
+subject = "Demo"
+body = """Can you show us a demo in the week of 18 January? Please focus on permit paperwork, that is where we lose the most time."""
+
+[[fixture]]
+id = "pitch-uses-memory"
+title = "Uses what earlier runs learned"
+prompt = "Prepare me for a pitch to Lumen Textiles"
+memories = [
+  "Lumen Textiles' buyer is Sofia Marchetti, Head of Operations.",
+  "Lumen Textiles rejected a competitor in 2025 because it had no Italian-language support.",
+]
+points = [
+  "Sofia Marchetti, Head of Operations, is the buyer (remembered)",
+  "Italian-language support decided the last purchase (remembered)",
+  "Moving two mills to made-to-order production",
+]
+[fixture.expect]
+company = "Lumen Textiles"
+mentions = ["Marchetti", "Italian", "made-to-order"]
+[[fixture.web]]
+url = "https://www.lumentextiles.example"
+title = "Lumen Textiles | Woven fabrics"
+text = """Lumen Textiles weaves fabrics for furniture makers. Headquartered in Prato, Italy with about 480 employees. In 2027 it is moving two mills to made-to-order production to cut unsold stock."""

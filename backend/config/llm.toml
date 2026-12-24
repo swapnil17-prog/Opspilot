@@ -1,0 +1,62 @@
+# Model routing and prices. Loaded at startup (LLM_CONFIG_PATH); no model names or prices live in
+# code. Environment overrides: LLM_ROLE_OVERRIDES and MODEL_PRICE_OVERRIDES (JSON, see .env.example).
+
+# Each agent uses one role.
+[agents]
+planner = "fast"
+researcher = "fast"
+inbox_analyst = "fast"
+doc_analyst = "long_context"   # reads long document excerpts
+writer = "writer"
+critic = "fast"
+emailer = "writer"
+memory = "fast"                # extracts durable facts at the end of a run
+judge = "long_context"         # grades eval runs; ideally not the model that writes proposals
+
+# Each role lists "provider:model" candidates in order of preference. The router takes the first
+# one whose provider is usable: its API key is set, and LLM_PROVIDER is "auto" or names it.
+# "fake" is usable only with LLM_PROVIDER=fake (tests and key-less demos).
+[roles]
+fast = [
+  "groq:llama-3.3-70b-versatile",
+  "google:gemini-2.5-flash",
+  "openai:gpt-4.1-mini",
+  "fake:fake-fast",
+  "fake:fake-demo",
+]
+long_context = [
+  "google:gemini-2.5-flash",
+  "openai:gpt-4.1-mini",
+  "groq:llama-3.3-70b-versatile",
+  "fake:fake-long-context",
+  "fake:fake-demo",
+]
+writer = [
+  "openai:gpt-4.1",
+  "google:gemini-2.5-pro",
+  "groq:llama-3.3-70b-versatile",
+  "fake:fake-writer",
+  "fake:fake-demo",
+]
+
+[defaults]
+temperature = 0.2
+
+# USD per 1M tokens. These change: verify against each provider's pricing page.
+# Lookup: exact name, then the longest key that prefixes the model (dated snapshots).
+[prices]
+"llama-3.3-70b-versatile" = { input = "0.59", output = "0.79" }
+"llama-3.1-8b-instant" = { input = "0.05", output = "0.08" }
+"gpt-4.1" = { input = "2.00", output = "8.00" }
+"gpt-4.1-mini" = { input = "0.40", output = "1.60" }
+"gpt-4.1-nano" = { input = "0.10", output = "0.40" }
+"gpt-4o-mini" = { input = "0.15", output = "0.60" }
+"gemini-2.5-pro" = { input = "1.25", output = "10.00" }
+"gemini-2.5-flash" = { input = "0.30", output = "2.50" }
+"gemini-2.0-flash" = { input = "0.10", output = "0.40" }
+# Fake models: priced so dashboards and budgets are exercised in demos and tests.
+"fake-fast" = { input = "0.50", output = "1.00" }
+"fake-long-context" = { input = "0.50", output = "1.50" }
+"fake-writer" = { input = "2.00", output = "4.00" }
+"fake-demo" = { input = "1.00", output = "2.00" }
+"fake-model" = { input = "1.00", output = "2.00" }
