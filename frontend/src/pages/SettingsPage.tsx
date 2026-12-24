@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router'
 import { useConnectGoogle, useDisconnectGoogle, useGoogleStatus } from '../api/approvals'
 import type { GoogleGrant } from '../api/types'
+import { PageHeader } from '../components/PageHeader'
 
 function Grant({
   title,
@@ -26,18 +27,18 @@ function Grant({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 py-4">
       <div className="min-w-0 max-w-xl">
-        <p className="flex items-center gap-2 font-medium text-slate-900">
+        <p className="flex items-center gap-2 font-medium text-ink">
           {title}
           {grant.connected ? (
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200 ring-inset">
+            <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 text-xs font-medium text-emerald-300 ring-1 ring-emerald-400/30 ring-inset">
               ✓ Connected{grant.account_email ? ` · ${grant.account_email}` : ''}
             </span>
           ) : (
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">Not connected</span>
+            <span className="rounded-full bg-raised px-2 py-0.5 text-xs text-ink-2">Not connected</span>
           )}
         </p>
-        <p className="mt-1 text-sm text-slate-500">{description}</p>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-sm text-muted">{description}</p>
+        <p className="mt-1 text-xs text-faint">
           Scope: <code>{scope}</code>
         </p>
       </div>
@@ -46,7 +47,7 @@ function Grant({
           type="button"
           disabled={disabled || busy}
           onClick={onDisconnect}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-rose-300 hover:text-rose-700 disabled:opacity-50"
+          className="rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink-2 hover:border-rose-400/30 hover:text-rose-300 disabled:opacity-50"
         >
           Disconnect
         </button>
@@ -55,7 +56,7 @@ function Grant({
           type="button"
           disabled={disabled || busy}
           onClick={onConnect}
-          className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+          className="rounded-lg btn-primary px-3.5 py-1.5 text-sm font-medium disabled:opacity-50"
         >
           {connectLabel}
         </button>
@@ -77,45 +78,42 @@ export function SettingsPage() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Settings</h1>
-        <p className="mt-1 text-sm text-slate-500">Connections the agents can use.</p>
-      </div>
+      <PageHeader title="Settings" description="Connections the agents can use." />
 
       {connected && (
-        <p role="status" className="rounded-md bg-emerald-50 p-3 text-sm text-emerald-900">
+        <p role="status" className="rounded-md bg-emerald-400/10 p-3 text-sm text-emerald-300">
           ✓ Gmail {connected === 'gmail_send' ? 'sending' : 'read-only access'} connected.
         </p>
       )}
       {oauthError && (
-        <p role="alert" className="rounded-md bg-rose-50 p-3 text-sm text-rose-800">
+        <p role="alert" className="rounded-md bg-rose-400/10 p-3 text-sm text-rose-300">
           Couldn't connect Gmail: {oauthError}
         </p>
       )}
 
-      <section className="rounded-lg border border-slate-200 bg-white px-5">
-        <h2 className="border-b border-slate-100 py-3 text-sm font-semibold text-slate-900">Gmail</h2>
-        {status.isPending && <p className="py-4 text-sm text-slate-500">Loading…</p>}
-        {status.isError && <p className="py-4 text-sm text-rose-600">{status.error.message}</p>}
+      <section className="card px-5">
+        <h2 className="border-b border-line/70 py-3 text-sm font-semibold text-ink">Gmail</h2>
+        {status.isPending && <p className="py-4 text-sm text-muted">Loading…</p>}
+        {status.isError && <p className="py-4 text-sm text-rose-300">{status.error.message}</p>}
         {s?.provider === 'fake' && (
-          <p className="mt-3 rounded-md bg-blue-50 p-3 text-xs text-blue-900">
+          <p className="mt-3 rounded-md bg-blue-400/10 p-3 text-xs text-blue-300">
             Demo mode (<code>GMAIL_PROVIDER=fake</code>): a canned inbox and an outbox that never
             delivers. Set <code>GMAIL_PROVIDER=google</code> to use a real account.
           </p>
         )}
         {s?.provider === 'disabled' && (
-          <p className="mt-3 rounded-md bg-slate-50 p-3 text-xs text-slate-700">
+          <p className="mt-3 rounded-md bg-raised p-3 text-xs text-ink-2">
             Gmail is turned off (<code>GMAIL_PROVIDER=disabled</code>).
           </p>
         )}
         {s?.provider === 'google' && !s.configured && (
-          <p className="mt-3 rounded-md bg-orange-50 p-3 text-xs text-orange-900">
+          <p className="mt-3 rounded-md bg-orange-400/10 p-3 text-xs text-orange-300">
             Set <code>GOOGLE_OAUTH_CLIENT_ID</code>, <code>GOOGLE_OAUTH_CLIENT_SECRET</code> and{' '}
             <code>TOKEN_ENCRYPTION_KEY</code> in <code>.env</code> to connect Gmail.
           </p>
         )}
         {s && (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-line/70">
             <Grant
               title="Read your inbox"
               description="The Inbox analyst searches threads that mention the company and pulls out action items and contacts. It can read, never send, change or delete."
@@ -141,7 +139,7 @@ export function SettingsPage() {
           </div>
         )}
         {(connect.isError || disconnect.isError) && (
-          <p role="alert" className="pb-4 text-sm text-rose-600">
+          <p role="alert" className="pb-4 text-sm text-rose-300">
             {(connect.error ?? disconnect.error)?.message}
           </p>
         )}

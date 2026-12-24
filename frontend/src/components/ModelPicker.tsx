@@ -19,8 +19,8 @@ export function ModelPicker({
   if (!routing.data) return null
   const roles = Object.keys(routing.data.roles) as ModelRole[]
   return (
-    <details className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
-      <summary className="cursor-pointer text-slate-600">
+    <details className="card px-3 py-2 text-xs">
+      <summary className="cursor-pointer text-ink-2">
         Models{Object.keys(value).length ? ` · ${Object.keys(value).length} overridden` : ' · from config'}
       </summary>
       <div className="mt-2 grid gap-2 sm:grid-cols-3">
@@ -28,7 +28,7 @@ export function ModelPicker({
           const r = routing.data.roles[role]
           return (
             <label key={role} className="block">
-              <span className="text-slate-500">{ROLE_LABEL[role] ?? role}</span>
+              <span className="text-muted">{ROLE_LABEL[role] ?? role}</span>
               <select
                 value={value[role] ?? ''}
                 onChange={(e) => {
@@ -37,7 +37,7 @@ export function ModelPicker({
                   else delete next[role]
                   onChange(next)
                 }}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800 outline-none focus:border-indigo-500"
+                className="mt-1 w-full rounded-md border border-line-strong bg-field px-2 py-1 text-xs text-ink outline-none focus:border-accent"
               >
                 <option value="">Default: {r.selected ?? 'none available'}</option>
                 {value[role] && !r.candidates.some((c) => c.spec === value[role]) && (
@@ -54,7 +54,7 @@ export function ModelPicker({
           )
         })}
       </div>
-      <p className="mt-2 text-[11px] text-slate-400">
+      <p className="mt-2 text-[11px] text-faint">
         Routing and prices live in <code>config/llm.toml</code>. A model whose provider has no API
         key falls back to the next candidate.
       </p>

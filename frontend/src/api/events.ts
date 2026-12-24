@@ -191,6 +191,8 @@ export function useRunEvents(runId: string | undefined, taskId: string): RunView
     for (const type of EVENT_TYPES) {
       source.addEventListener(type, (e) => {
         const msg = e as MessageEvent<string>
+        // The browser's own connection 'error' event lands here too, without data; onerror handles it.
+        if (msg.data === undefined) return
         dispatch({ kind: 'event', type, seq: Number(msg.lastEventId), data: JSON.parse(msg.data) })
         if (type === 'approval' || type === 'approval_decision') {
           void qc.invalidateQueries({ queryKey: ['approvals'] })

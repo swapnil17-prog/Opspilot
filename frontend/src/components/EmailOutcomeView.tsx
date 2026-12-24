@@ -3,9 +3,9 @@ import type { EmailOutcome } from '../api/types'
 /** What happened to the follow-up email after the human decision. */
 export function EmailOutcomeView({ email }: { email: EmailOutcome }) {
   const styles = {
-    sent: 'bg-emerald-50 text-emerald-900',
-    rejected: 'bg-slate-100 text-slate-700',
-    failed: 'bg-rose-50 text-rose-800',
+    sent: 'bg-emerald-400/10 text-emerald-300',
+    rejected: 'bg-raised text-ink-2',
+    failed: 'bg-rose-400/10 text-rose-300',
   }[email.status]
   const fake = email.message_id?.startsWith('fake-')
   return (

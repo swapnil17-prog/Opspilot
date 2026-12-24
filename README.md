@@ -104,7 +104,7 @@ docker compose up --build
 
 Open <http://localhost:5173> and try this:
 
-1. Enter **"Prepare me for a pitch to Acme Corp and send a follow-up email"**, attach any text PDF
+1. Press **New task**, enter **"Prepare me for a pitch to Acme Corp and send a follow-up email"**, attach any text PDF
    if you like, and press run. Watch the plan and the critic's revision.
 2. The run pauses. Edit the email, then approve it. (The demo mailbox never delivers anything.)
 3. Open **View trace** for the waterfall and cost of each call.

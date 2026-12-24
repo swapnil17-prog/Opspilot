@@ -1,3 +1,4 @@
+import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { formatUsd } from '../api/observability'
@@ -26,9 +27,9 @@ export function ReplayPanel({ task, run, finished }: { task: Task; run: Run; fin
     )
 
   return (
-    <section aria-label="Runs of this task" className="rounded-lg border border-slate-200 bg-white p-4">
+    <section aria-label="Runs of this task" className="card px-5 py-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold text-slate-900">
+        <h2 className="text-sm font-semibold text-ink">
           {task.runs.length > 1 ? `Runs of this task (${task.runs.length})` : 'Try it with another model'}
         </h2>
         <button
@@ -37,30 +38,30 @@ export function ReplayPanel({ task, run, finished }: { task: Task; run: Run; fin
           disabled={!finished}
           aria-expanded={open}
           title={finished ? undefined : 'Available when the run has finished'}
-          className="rounded-md border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-xs font-medium text-ink-2 hover:bg-raised disabled:opacity-50"
         >
-          ↻ Replay {run.replay_from ? 'this replay' : 'this run'}
+          <RotateCcw className="size-3.5" aria-hidden /> Replay {run.replay_from ? 'this replay' : 'this run'}
         </button>
       </div>
 
       {task.runs.length > 1 && (
-        <ul className="mt-3 divide-y divide-slate-100 text-xs">
+        <ul className="mt-3 divide-y divide-line/70 text-xs">
           {task.runs.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
               <Link
                 to={`/tasks/${task.id}?run=${r.id}`}
                 aria-current={r.id === run.id ? 'true' : undefined}
-                className={r.id === run.id ? 'font-semibold text-slate-900' : 'text-indigo-600 hover:underline'}
+                className={r.id === run.id ? 'font-semibold text-ink' : 'text-accent-ink hover:underline'}
               >
                 {r.replay_from ? `Replay: ${r.replay_from.label.toLowerCase()}` : 'Original run'}
               </Link>
               <StatusBadge status={r.status} />
-              <span className="text-slate-500 tabular-nums">{formatUsd(r.cost_usd)}</span>
-              {models(r) && <span className="font-mono text-[11px] text-slate-500">{models(r)}</span>}
+              <span className="text-muted tabular-nums">{formatUsd(r.cost_usd)}</span>
+              {models(r) && <span className="font-mono text-[11px] text-muted">{models(r)}</span>}
               {r.id !== run.id && (
                 <Link
                   to={`/runs/${run.id}/compare/${r.id}`}
-                  className="ml-auto text-indigo-600 hover:underline"
+                  className="ml-auto text-accent-ink hover:underline"
                 >
                   Compare with the shown run →
                 </Link>
@@ -71,17 +72,17 @@ export function ReplayPanel({ task, run, finished }: { task: Task; run: Run; fin
       )}
 
       {open && (
-        <div className="mt-3 space-y-3 border-t border-slate-100 pt-3">
-          {points.isPending && <p className="text-xs text-slate-500">Loading checkpoints…</p>}
-          {points.isError && <p className="text-xs text-rose-600">{points.error.message}</p>}
+        <div className="mt-3 space-y-3 border-t border-line/70 pt-3">
+          {points.isPending && <p className="text-xs text-muted">Loading checkpoints…</p>}
+          {points.isError && <p className="text-xs text-rose-300">{points.error.message}</p>}
           {points.data && (
             <>
-              <label className="block text-xs text-slate-500">
+              <label className="block text-xs text-muted">
                 Start from
                 <select
                   value={checkpoint}
                   onChange={(e) => setCheckpoint(e.target.value)}
-                  className="mt-1 block w-full max-w-md rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-800 outline-none focus:border-indigo-500"
+                  className="mt-1 block w-full max-w-md rounded-md border border-line-strong bg-field px-2 py-1.5 text-sm text-ink outline-none focus:border-accent"
                 >
                   {points.data.map((p) => (
                     <option key={p.checkpoint_id ?? 'start'} value={p.checkpoint_id ?? ''}>
@@ -91,16 +92,16 @@ export function ReplayPanel({ task, run, finished }: { task: Task; run: Run; fin
                 </select>
               </label>
               <ModelPicker value={overrides ?? own ?? {}} onChange={setOverrides} />
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted">
                 Everything before that point is reused. The original run stays as it is, nothing is
                 added to memory, and an email step asks for your approval again.
               </p>
-              {replay.isError && <p className="text-xs text-rose-600">{replay.error.message}</p>}
+              {replay.isError && <p className="text-xs text-rose-300">{replay.error.message}</p>}
               <button
                 type="button"
                 onClick={start}
                 disabled={replay.isPending}
-                className="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="rounded-md btn-primary px-3 py-1.5 text-xs font-medium disabled:opacity-50"
               >
                 {replay.isPending ? 'Starting…' : 'Start replay'}
               </button>

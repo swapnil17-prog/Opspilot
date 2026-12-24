@@ -45,7 +45,7 @@ User types "Prepare me for a pitch to Acme Corp" (optionally attaching PDFs). Th
   default. No secrets in code; `.env.example` documents every variable.
 
 ### Frontend pages
-New task (prompt + templates + file upload), Live run (plan checklist + streaming agent activity),
+Overview (KPIs, recent tasks, activity, agent team), New task (prompt + templates + file upload), Live run (plan checklist + streaming agent activity),
 Approvals inbox, Trace viewer (waterfall with tokens/cost per span), Usage dashboard (cost over time,
 by agent, by model), Memory, Evals.
 
@@ -263,14 +263,17 @@ OpsPilot/
     ├── Dockerfile, nginx.conf
     ├── vite.config.ts      dev proxy /api → localhost:8000
     └── src/
+        ├── index.css       dark theme: named color tokens, `card` / `btn-primary` / `brand-text` utilities
+        ├── App.tsx         shell (sidebar, top bar, mobile menu) and routes
         ├── api/            client.ts, tasks.ts (queries), events.ts (useRunEvents SSE hook),
         │                   observability.ts (useTrace, useUsageSummary, formatters), types.ts
-        ├── pages/          NewTaskPage (prompt, templates, upload, budget), TaskPage (live run,
+        ├── pages/          OverviewPage (`/`: KPIs, recent tasks, activity, agent team), NewTaskPage (`/new`) (prompt, templates, upload, budget), TaskPage (live run,
         │                   inline approval, Inbox tab), TracePage, UsagePage (lazy-loaded),
         │                   ApprovalsPage (inbox), SettingsPage (Gmail read / send grants),
         │                   MemoryPage (browse by company, search, delete), EvalsPage (trends, results,
         │                   compare suite runs), ComparePage (two runs side by side); all but New task lazy
-        └── components/     PlanChecklist, ActivityFeed, ApprovalCard, EmailOutcomeView,
+        └── components/     RunPipeline (agent chain with live status), RunStats, ResultActions, AgentIcon,
+                            KpiCard, PageHeader, TaskList, chartTheme.ts, PlanChecklist, ActivityFeed, ApprovalCard, EmailOutcomeView,
                             MemoryRunView, ModelPicker (per-run model override),
                             ReplayPanel (runs of a task, start a replay),
                             TraceWaterfall, BudgetMeter, labels.ts
@@ -329,7 +332,8 @@ use). The fake script (`app/llm/demo.py`) makes the Critic request exactly one r
 - Tests: pytest + pytest-asyncio, `FakeChatModel`, fake tools, SQLite (aiosqlite) for unit tests.
   Tests must never call paid APIs or the network.
 - Frontend: TypeScript strict, functional components, TanStack Query for all server state, API
-  calls only via `src/api/`. Tailwind for styling; no CSS frameworks beyond it.
+  calls only via `src/api/`. Tailwind for styling; no CSS frameworks beyond it. Use the theme's color
+  names (`text-ink`, `bg-surface`, `border-line`, …), not raw greys; icons come from `lucide-react`.
 
 ## 6. Decisions and deviations from the spec (keep this list current)
 
@@ -455,3 +459,10 @@ use). The fake script (`app/llm/demo.py`) makes the Critic request exactly one r
 48. **Fake models are extractive for unknown sources** (and there is a word-overlap fake judge), so
     evals work without keys. They repeat what they read, including planted instructions, so some
     fixtures are expected to fail in demo mode. The score says nothing about real models.
+49. **UI follows the owner's "AgentFlow" design brief** (dark navy, purple and cyan accents, sidebar), with
+    the OpsPilot name and features kept. Its Agent Creation Studio and drag-and-drop Workflow Builder
+    are left out: the agent graph is fixed in code, so they would be screens that do nothing. The
+    run page shows the real graph as a read-only pipeline instead. No mock data anywhere.
+50. **One dark theme, no light mode.** Chart colors were re-picked for the dark card surface and checked
+    with the palette validator. CSS transitions are used instead of Framer Motion, and plain markup
+    instead of React Flow, because the pipeline is a simple chain. Inter is self-hosted.

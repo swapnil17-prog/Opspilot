@@ -21,9 +21,9 @@ const AGENT_ORDER = [
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div>
-      <p className="text-xs text-slate-500">{label}</p>
-      <p className="text-lg font-semibold text-slate-900 tabular-nums">{value}</p>
-      {sub && <p className="text-xs text-slate-500 tabular-nums">{sub}</p>}
+      <p className="text-xs text-muted">{label}</p>
+      <p className="text-lg font-semibold text-ink tabular-nums">{value}</p>
+      {sub && <p className="text-xs text-muted tabular-nums">{sub}</p>}
     </div>
   )
 }
@@ -39,8 +39,8 @@ function Payload({ label, value }: { label: string; value: unknown }) {
   }
   return (
     <div>
-      <p className="mb-1 text-xs font-medium text-slate-500">{label}</p>
-      <pre className="max-h-72 overflow-auto rounded-md bg-slate-50 p-2.5 text-[11px] leading-relaxed whitespace-pre-wrap break-words text-slate-700">
+      <p className="mb-1 text-xs font-medium text-muted">{label}</p>
+      <pre className="max-h-72 overflow-auto rounded-md bg-raised p-2.5 text-[11px] leading-relaxed whitespace-pre-wrap break-words text-ink-2">
         {text}
       </pre>
     </div>
@@ -51,41 +51,41 @@ function SpanDetail({ span }: { span: Span }) {
   return (
     <div className="space-y-3">
       <div>
-        <p className="font-medium text-slate-900">{span.name}</p>
-        <p className="flex items-center gap-1.5 text-xs text-slate-500">
+        <p className="font-medium text-ink">{span.name}</p>
+        <p className="flex items-center gap-1.5 text-xs text-muted">
           <span className="size-2 rounded-full" style={{ background: agentHex(span.agent) }} />
           {agentLabel(span.agent)} · {span.kind} · {span.status}
         </p>
       </div>
       <dl className="grid grid-cols-2 gap-y-1 text-xs tabular-nums">
-        <dt className="text-slate-500">Start</dt>
+        <dt className="text-muted">Start</dt>
         <dd className="text-right">{formatMs(span.start_offset_ms)}</dd>
-        <dt className="text-slate-500">Latency</dt>
+        <dt className="text-muted">Latency</dt>
         <dd className="text-right">{formatMs(span.latency_ms)}</dd>
         {span.kind === 'llm' && (
           <>
-            <dt className="text-slate-500">Model</dt>
+            <dt className="text-muted">Model</dt>
             <dd className="truncate text-right">{span.model ?? '—'}</dd>
-            <dt className="text-slate-500">Prompt tokens</dt>
+            <dt className="text-muted">Prompt tokens</dt>
             <dd className="text-right">{formatTokens(span.prompt_tokens)}</dd>
-            <dt className="text-slate-500">Completion tokens</dt>
+            <dt className="text-muted">Completion tokens</dt>
             <dd className="text-right">{formatTokens(span.completion_tokens)}</dd>
-            <dt className="text-slate-500">Cost</dt>
-            <dd className="text-right font-medium text-slate-900">
+            <dt className="text-muted">Cost</dt>
+            <dd className="text-right font-medium text-ink">
               {formatUsd(span.cost_usd)}
-              {span.priced === false && <span className="ml-1 text-orange-800">(no price)</span>}
+              {span.priced === false && <span className="ml-1 text-orange-300">(no price)</span>}
             </dd>
           </>
         )}
       </dl>
       {span.error && (
-        <p role="alert" className="rounded-md bg-rose-50 p-2 text-xs break-words text-rose-800">
+        <p role="alert" className="rounded-md bg-rose-400/10 p-2 text-xs break-words text-rose-300">
           {span.error}
         </p>
       )}
       <Payload label="Input" value={span.input} />
       <Payload label="Output" value={span.output} />
-      <p className="text-[10px] break-all text-slate-400">span {span.span_id}</p>
+      <p className="text-[10px] break-all text-faint">span {span.span_id}</p>
     </div>
   )
 }
@@ -96,8 +96,8 @@ export function TracePage() {
   const { data: trace, isPending, isError, error } = useTrace(runId)
   const [selected, setSelected] = useState<string | null>(null)
 
-  if (isPending) return <p className="text-sm text-slate-500">Loading trace…</p>
-  if (isError) return <p className="text-sm text-rose-600">{error.message}</p>
+  if (isPending) return <p className="text-sm text-muted">Loading trace…</p>
+  if (isError) return <p className="text-sm text-rose-300">{error.message}</p>
 
   const spans = trace.spans
   const llm = spans.filter((s) => s.kind === 'llm')
@@ -110,25 +110,25 @@ export function TracePage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link to={`/tasks/${trace.task_id}?run=${runId}`} className="text-xs text-indigo-600 hover:underline">
+        <Link to={`/tasks/${trace.task_id}?run=${runId}`} className="text-xs text-accent-ink hover:underline">
           ← Back to run
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Trace</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink">Trace</h1>
           <StatusBadge status={trace.status} />
         </div>
-        {trace.error && <p className="mt-1 text-sm text-slate-600">{trace.error}</p>}
+        {trace.error && <p className="mt-1 text-sm text-ink-2">{trace.error}</p>}
       </div>
 
-      <div className="grid gap-4 rounded-lg border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
+      <div className="grid gap-4 card p-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
         <div>
-          <p className="mb-1 text-xs text-slate-500">Run total</p>
+          <p className="mb-1 text-xs text-muted">Run total</p>
           <BudgetMeter
             cost={trace.cost_usd}
             budget={trace.budget_usd}
             exceeded={trace.status === 'budget_exceeded'}
           />
-          <p className={`mt-1 text-[11px] ${mismatch ? 'text-orange-800' : 'text-slate-400'}`}>
+          <p className={`mt-1 text-[11px] ${mismatch ? 'text-orange-300' : 'text-faint'}`}>
             {mismatch
               ? `Spans add up to ${formatUsd(trace.span_cost_usd)} (still syncing)`
               : 'Equals the sum of all LLM span costs'}
@@ -147,10 +147,10 @@ export function TracePage() {
       <ModelsUsed trace={trace} llm={llm} />
 
       {spans.length === 0 ? (
-        <p className="text-sm text-slate-500">No spans recorded for this run.</p>
+        <p className="text-sm text-muted">No spans recorded for this run.</p>
       ) : (
-        <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
-          <section className="min-w-0 space-y-3 rounded-lg border border-slate-200 bg-white p-4">
+        <div className="grid gap-6 xl:grid-cols-[1fr_18rem]">
+          <section className="min-w-0 space-y-3 card p-4">
             <WaterfallLegend agents={agents} />
             <div className="overflow-x-auto">
               <div className="min-w-[46rem]">
@@ -163,11 +163,11 @@ export function TracePage() {
               </div>
             </div>
           </section>
-          <aside className="h-fit rounded-lg border border-slate-200 bg-white p-4 xl:sticky xl:top-4">
+          <aside className="h-fit card p-4 xl:sticky xl:top-18 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto">
             {current ? (
               <SpanDetail span={current} />
             ) : (
-              <p className="text-sm text-slate-500">Select a span to see its input and output.</p>
+              <p className="text-sm text-muted">Select a span to see its input and output.</p>
             )}
           </aside>
         </div>
@@ -188,15 +188,15 @@ function ModelsUsed({ trace, llm }: { trace: Trace; llm: Span[] }) {
     .filter((r) => r.calls > 0)
   if (rows.length === 0) return null
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-4" aria-labelledby="models-h">
-      <h2 id="models-h" className="text-sm font-semibold text-slate-900">
+    <section className="card p-4" aria-labelledby="models-h">
+      <h2 id="models-h" className="text-sm font-semibold text-ink">
         Models used
       </h2>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-muted">
         Chosen per agent by the router from <code>config/llm.toml</code>.
       </p>
       <table className="mt-2 w-full text-xs">
-        <thead className="text-left text-slate-500">
+        <thead className="text-left text-muted">
           <tr>
             <th className="py-1 font-medium">Agent</th>
             <th className="py-1 pr-3 font-medium">Role</th>
@@ -205,7 +205,7 @@ function ModelsUsed({ trace, llm }: { trace: Trace; llm: Span[] }) {
             <th className="py-1 pl-4 text-right font-medium">Cost</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-50">
+        <tbody className="divide-y divide-line/60">
           {rows.map(({ agent, m, calls, cost }) => (
             <tr key={agent}>
               <td className="py-1.5">
@@ -218,20 +218,20 @@ function ModelsUsed({ trace, llm }: { trace: Trace; llm: Span[] }) {
                   {agent === 'planner' ? 'Planner' : agentLabel(agent)}
                 </span>
               </td>
-              <td className="py-1.5 pr-3 text-slate-500">{m.role.replace('_', ' ')}</td>
+              <td className="py-1.5 pr-3 text-muted">{m.role.replace('_', ' ')}</td>
               <td className="py-1.5">
-                <span className="font-mono text-[11px] text-slate-800">
+                <span className="font-mono text-[11px] text-ink">
                   {m.provider}:{m.model}
                 </span>
                 {m.overridden && (
-                  <span className="ml-1.5 rounded bg-indigo-50 px-1 text-[10px] text-indigo-700">this run</span>
+                  <span className="ml-1.5 rounded bg-accent/15 px-1 text-[10px] text-accent-ink">this run</span>
                 )}
                 {m.fallback && (
-                  <span className="ml-1.5 rounded bg-orange-50 px-1 text-[10px] text-orange-800" title={m.skipped.join('; ')}>
+                  <span className="ml-1.5 rounded bg-orange-400/10 px-1 text-[10px] text-orange-300" title={m.skipped.join('; ')}>
                     fallback
                   </span>
                 )}
-                {m.fallback && <p className="text-[11px] text-slate-500">Skipped {m.skipped.join('; ')}</p>}
+                {m.fallback && <p className="text-[11px] text-muted">Skipped {m.skipped.join('; ')}</p>}
               </td>
               <td className="py-1.5 pl-4 text-right tabular-nums">{calls}</td>
               <td className="py-1.5 pl-4 text-right tabular-nums">{formatUsd(cost)}</td>
